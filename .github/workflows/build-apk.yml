@@ -9,15 +9,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: subosito/flutter-action@v2
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
+          flutter-version: '3.24.5'
           channel: 'stable'
+          cache: true
 
-      - name: Get dependencies
-        run: flutter pub get
+      - name: Generate platform files
+        run: |
+          flutter create . --platforms=android --org com.gameadmin.panel
+          flutter pub get
 
       - name: Build APK
         run: flutter build apk --release
