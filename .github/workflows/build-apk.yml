@@ -21,7 +21,7 @@ jobs:
 
       - name: Generate platform files
         run: |
-          flutter create . --platforms=android --org com.gameadmin.panel
+          flutter create . --project-name admin_app --platforms=android --org com.gameadmin.panel
           flutter pub get
 
       - name: Build APK
